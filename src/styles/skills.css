@@ -1,0 +1,386 @@
+/* ============================================================
+   skills.css — section#skills (cream strip between navy sections)
+   The spec panel inside its .shadow-hard wrapper: every face is
+   an OPAQUE mix — nothing semi-transparent (no ghosted text).
+   NOTE: .on-light only sets text colours; the cream background
+   is declared explicitly here.
+   ============================================================ */
+
+.skills {
+  position: relative; /* anchors the corner pixel clusters + texture */
+  background-color: var(--cream);
+  /* ~7rem of breathing room, flexible between the spacing tokens */
+  padding-block: clamp(var(--space-9), 9vw, var(--space-10));
+}
+
+/* faint 24px pixel-dot texture behind the content */
+.skills__texture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--navy) 7%, var(--cream)) 1px,
+    transparent 1.5px
+  );
+  background-size: calc(var(--px) * 6) calc(var(--px) * 6);
+}
+
+.skills .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* keep the clusters clear of the stepped corner cuts */
+.skills .pixel-cluster--tl {
+  top: calc(var(--px) * 4);
+  left: calc(var(--px) * 4);
+}
+
+.skills .pixel-cluster--br {
+  bottom: calc(var(--px) * 4);
+  right: calc(var(--px) * 4);
+}
+
+/* ---------- intro ---------- */
+
+.skills__label-mark {
+  color: var(--coral);
+}
+
+.skills .section-heading {
+  text-transform: uppercase;
+}
+
+.skills__lede {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  color: var(--muted-light);
+}
+
+/* ---------- logo wall ---------- */
+
+.skills__logo-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: var(--space-4);
+  margin-block: var(--space-6) var(--space-7);
+  list-style: none;
+}
+
+.skills-logo-tile {
+  width: calc(var(--px) * 18); /* 72px */
+  transition: transform 0.15s ease;
+}
+
+.skills-logo-tile .shadow-hard {
+  display: block;
+  width: 100%;
+}
+
+.skills-logo-tile__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  color: var(--navy);
+  background-color: color-mix(in srgb, var(--navy) 6%, var(--cream));
+  --ring-color: color-mix(in srgb, var(--navy) 25%, var(--cream));
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.skills__tile .logo {
+  width: 32px;
+  height: 32px;
+  color: var(--navy);
+}
+
+.skills-logo-tile:hover .logo,
+.skills-logo-tile:focus-within .logo {
+  color: var(--ink);
+}
+
+.skills-logo-tile:hover {
+  transform: translateY(calc(var(--px) * -0.5));
+}
+
+.skills-logo-tile:hover .skills-logo-tile__inner {
+  background-color: var(--coral);
+  color: var(--ink);
+}
+
+/* stepped idle bob lives on the inner face so it never fights
+   the tile-level hover/entrance transform */
+@keyframes skills-logo-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--px) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skills-logo-tile__inner {
+    animation: skills-logo-bob 2.4s steps(2, jump-none) infinite;
+  }
+
+  .skills-logo-tile:nth-child(2n) .skills-logo-tile__inner {
+    animation-delay: 0.3s;
+  }
+
+  .skills-logo-tile:nth-child(3n) .skills-logo-tile__inner {
+    animation-delay: 0.6s;
+  }
+
+  .skills-logo-tile:nth-child(4n) .skills-logo-tile__inner {
+    animation-delay: 0.9s;
+  }
+}
+
+/* ---------- spec panel ---------- */
+
+/* full-width block wrapper (shadow-hard is inline-block by default) */
+.skills__panel-wrap .shadow-hard,
+.skills__panel-wrap {
+  display: block;
+  width: 100%;
+}
+
+.skills__panel {
+  padding: var(--space-5) var(--space-6); /* >= px*2 clearance everywhere */
+  background-color: var(--navy);
+  --ring-color: color-mix(in srgb, var(--cream) 15%, var(--navy));
+}
+
+.skills__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- row (label | tools) ---------- */
+
+.skills__row {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: center;
+  padding-block: var(--space-4);
+  background-color: transparent; /* set to the opaque row-hover mix below */
+  transition: background-color 0.15s ease;
+}
+
+/* dashed divider between rows (none after the last) */
+.skills__row + .skills__row {
+  border-top: calc(var(--px) * 0.75) dashed
+    color-mix(in srgb, var(--cream) 20%, var(--navy));
+}
+
+.skills__row:hover {
+  /* opaque lighten, drop-shadow-safe */
+  background-color: color-mix(in srgb, var(--cream) 4%, var(--navy));
+}
+
+/* vertical dashed divider centered in the column gap */
+.skills__row-label {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-right: calc(var(--space-6) * -0.5);
+  border-right: calc(var(--px) * 0.75) dashed
+    color-mix(in srgb, var(--cream) 20%, var(--navy));
+}
+
+.skills__row-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--coral);
+}
+
+.skills__row-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* notched icon tile with coral ring, opaque layers */
+.skills__row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--px) * 9);
+  height: calc(var(--px) * 9);
+  color: var(--cream);
+  background-color: color-mix(in srgb, var(--ink) 25%, var(--navy));
+  clip-path: var(--clip-notch);
+  isolation: isolate;
+  position: relative;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.skills__row-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+.skills__row:hover .skills__row-icon {
+  background-color: var(--coral);
+  color: var(--ink);
+}
+
+.skills__row-title {
+  font-family: var(--font-body);
+  font-size: 1.125rem; /* 18px spec */
+  font-weight: 600;
+  color: var(--cream);
+}
+
+/* desktop: the count wraps BELOW the icon + name line, aligned with it */
+.skills__row-count {
+  flex-basis: 100%;
+  margin-left: calc(var(--px) * 9 + var(--space-3)); /* under the name, past the icon */
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-dark);
+}
+
+/* ---------- tools cell ---------- */
+
+.skills__row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--px) * 2.5); /* 10px spec */
+}
+
+.skills-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2); /* 8px between logo and label */
+  padding: calc(var(--px) * 2) calc(var(--px) * 3);
+  font-family: var(--font-mono);
+  font-size: 0.9rem; /* spec */
+  color: var(--cream);
+  clip-path: var(--clip-notch);
+  background-color: color-mix(in srgb, var(--cream) 10%, var(--navy));
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+/* simple-icons logos are filled paths; force that over the stroke-icon
+   defaults so they are never invisible */
+.logo {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor !important;
+  stroke: none !important;
+  display: block;
+}
+
+.skills__chip .logo {
+  color: var(--cream);
+}
+
+.skills-chip:hover .logo,
+.skills-chip:focus-visible .logo {
+  color: var(--ink);
+}
+
+.skills-chip__label {
+  white-space: nowrap;
+}
+
+.skills-chip:hover,
+.skills-chip:focus-visible {
+  background-color: var(--coral);
+  color: var(--ink);
+  transform: translateY(calc(var(--px) * -0.5)); /* -2px */
+}
+
+/* ---------- hidden animation states (GSAP targets) ---------- */
+
+.js-anim [data-skills-fade] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+.js-anim .skills__panel {
+  opacity: 0;
+  transform: translateY(var(--space-6));
+}
+
+.js-anim [data-skills-row] {
+  opacity: 0;
+  transform: translateX(calc(var(--px) * -4));
+}
+
+.js-anim .skills-chip {
+  opacity: 0;
+  transform: translateY(var(--space-2));
+}
+
+.js-anim .skills__logo-wall [data-reveal] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 799px) {
+  /* rows stack: label on top, tools below, no vertical divider */
+  .skills__row {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-4);
+    align-items: start;
+  }
+
+  .skills__row-label {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+  }
+
+  /* icon, name and count share one wrapping line on mobile */
+  .skills__row-count {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .skills__row-tools {
+    align-content: flex-start;
+  }
+}
+
+/* wider tiles on large screens */
+@media (min-width: 1400px) {
+  .skills-logo-tile {
+    width: calc(var(--px) * 22); /* 88px */
+  }
+}
+
+/* small screens: exactly four tiles per row */
+@media (max-width: 600px) {
+  .skills__logo-wall {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  .skills-logo-tile {
+    width: calc(var(--px) * 14); /* 56px */
+    justify-self: center;
+  }
+}

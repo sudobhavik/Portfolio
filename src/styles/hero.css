@@ -1,0 +1,326 @@
+/* ============================================================
+   hero.css — section#home
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* clears the fixed nav (nav height = px * 18) */
+  padding-top: calc(var(--px) * 18);
+  
+  overflow: hidden;
+}
+
+.hero .pixel-cluster--tl {
+  top: var(--space-6);
+  left: var(--space-6);
+}
+
+.hero .hero__cluster-br {
+  bottom: var(--space-6);
+  right: var(--space-6);
+}
+
+.hero__inner {
+  position: relative;
+  /* centers the content in the space below the nav and above
+     the scroll hint */
+  margin-block: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ---------- left column ---------- */
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 680px;
+}
+
+.hero__greet {
+  font-size: var(--text-base);
+}
+
+.hero__greet-mark {
+  color: var(--coral);
+}
+
+.hero__name {
+  font-size: var(--text-hero-name);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hero__name-row {
+  display: block;
+}
+
+.hero__letter {
+  display: inline-block;
+}
+
+/* blinking underscore inline at the end of the last name line */
+.hero__underscore {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.12em;
+  margin-left: 0.1em;
+  background-color: var(--coral);
+  vertical-align: baseline;
+}
+
+.hero__role {
+  margin-top: var(--space-4);
+  font-size: var(--text-hero-role);
+  font-weight: 500;
+}
+
+.hero__brace {
+  font-family: var(--font-mono);
+  color: var(--coral);
+}
+
+.hero__tagline {
+  font-family: var(--font-mono);
+  font-size: var(--text-hero-body);
+  color: var(--muted-dark);
+}
+
+.hero__pitch {
+  max-width: 56ch;
+  font-size: var(--text-hero-body);
+  color: color-mix(in srgb, var(--cream) 85%, transparent);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ---------- right column / portrait ---------- */
+
+.hero__portrait-col {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+}
+
+/*
+  The source photo already has a navy background (page navy as
+  well), so no rectangle edges are drawn by us:
+  - mix-blend-mode: lighten keeps only the brightest pixels of
+    the photo, which makes the photo's navy dissolve into the
+    page navy.
+  - the radial mask washes the square corners out completely so
+    no hard edge can appear even if the photo bg differs slightly.
+  One shared .hero__blend class applies these to the <img> only.
+*/
+.hero__blend {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 55%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, black 55%, transparent 72%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* decorative dashed orbit with a travelling pixel dot */
+.hero__orbit {
+  position: absolute;
+  inset: -6%;
+  border: 2px dashed color-mix(in srgb, var(--coral) 35%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__orbit-spin {
+  position: absolute;
+  inset: 0;
+  animation: hero-spin 24s linear infinite;
+}
+
+.hero__orbit-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--px) * 3);
+  height: calc(var(--px) * 3);
+  background-color: var(--coral);
+  transform: translate(-50%, -50%);
+}
+
+/* floating "+" marks */
+.hero__plus {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--coral);
+  animation: hero-drift 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero__plus--1 {
+  top: 6%;
+  left: -4%;
+}
+
+.hero__plus--2 {
+  top: 18%;
+  right: -4%;
+  color: var(--cream);
+  animation-delay: 0.8s;
+}
+
+.hero__plus--3 {
+  bottom: 16%;
+  left: -6%;
+  animation-delay: 1.6s;
+}
+
+.hero__plus--4 {
+  bottom: 6%;
+  right: 2%;
+  animation-delay: 2.4s;
+}
+
+/* ---------- social rail ----------
+   Static horizontal row inside the content column below the
+   buttons; on wide screens it moves to the right edge of the
+   hero as a vertical column. */
+
+.hero__rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- intro hidden state (removed once the timeline
+   finishes so clean CSS takes over) ---------- */
+
+.js-anim .hero__greet,
+.js-anim [data-hero-fade] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+/* ---------- portrait decorations start invisible when the
+   intro timeline will play ---------- */
+
+.js-anim .hero__photo {
+  opacity: 0;
+}
+
+.js-anim .hero__orbit,
+.js-anim .hero__plus,
+.js-anim .hero__underscore {
+  opacity: 0;
+}
+
+.js-anim .hero__letter {
+  opacity: 0;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero__rail {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    position: absolute;
+    top: 50%;
+    right: var(--space-5);
+    transform: translateY(-50%);
+  }
+
+  /* pull the portrait left so the rail has clear space to its
+     right (portrait max-width 500px, rail at the far edge) */
+  .hero__portrait-col {
+    padding-right: var(--space-9);
+  }
+}
+
+/* wide screens: a bigger portrait (orbit ring, "+ marks and
+   social rail are relative to the wrap, so they scale with it)
+   and slightly larger buttons */
+@media (min-width: 1600px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
+    gap: var(--space-6);
+  }
+
+  .hero__photo-wrap {
+    max-width: 620px;
+  }
+
+  .hero__buttons .btn {
+    padding: calc(var(--px) * 3.5) calc(var(--px) * 7);
+    font-size: var(--text-base);
+  }
+}
+
+/* ---------- hero-only motion (transform/opacity only) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__underscore {
+    animation: blink-step 1s steps(1) infinite; /* keyframes live in pixel.css */
+  }
+
+  @keyframes hero-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hero-drift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(calc(var(--px) * -3));
+    }
+  }
+}
+
+

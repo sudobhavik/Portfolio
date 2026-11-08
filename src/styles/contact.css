@@ -1,0 +1,438 @@
+/* ============================================================
+   contact.css — section#contact (navy)
+   Cream panel inside its .shadow-hard wrapper: every face is an
+   OPAQUE mix — nothing semi-transparent (no ghosted text).
+   ============================================================ */
+
+.contact {
+  position: relative; /* anchors the corner pixel clusters */
+  background-color: var(--navy);
+  /* ~7rem of breathing room, flexible between the spacing tokens */
+  padding-block: clamp(var(--space-9), 9vw, var(--space-10));
+}
+
+/* ---------- intro ---------- */
+
+.contact__label-mark {
+  color: var(--coral);
+}
+
+.contact .section-heading {
+  text-transform: uppercase;
+}
+
+.contact__intro {
+  margin-bottom: var(--space-7);
+}
+
+/* ---------- cream panel ---------- */
+
+/* full-width block wrapper (shadow-hard is inline-block by default) */
+.contact__panel-wrap .shadow-hard,
+.contact__panel-wrap {
+  display: block;
+  width: 100%;
+}
+
+.contact__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--space-7);
+  padding: var(--space-7);
+  background-color: var(--cream);
+  color: var(--ink);
+  --ring-color: color-mix(in srgb, var(--navy) 20%, var(--cream));
+}
+
+.contact__panel > * {
+  position: relative; /* content above the ring layer */
+  z-index: 1;
+}
+
+/* ---------- left column: details ---------- */
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  /* vertical dashed divider (opaque mix) centered in the gap */
+  margin-right: calc(var(--space-7) * -0.5);
+  padding-right: var(--space-7);
+  border-right: calc(var(--px) * 0.75) dashed
+    color-mix(in srgb, var(--navy) 25%, var(--cream));
+}
+
+.contact__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 42ch;
+}
+
+.contact__rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* notched icon tile with coral ring, opaque layers */
+.contact__row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--px) * 10);
+  height: calc(var(--px) * 10);
+  color: var(--cream);
+  background-color: var(--navy);
+  clip-path: var(--clip-notch);
+  isolation: isolate;
+  position: relative;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact__row-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+.contact__row:hover .contact__row-icon {
+  background-color: var(--coral);
+  color: var(--ink);
+}
+
+.contact__row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact__row-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-light);
+}
+
+.contact__row-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.contact__row-value-text {
+  overflow-wrap: anywhere;
+}
+
+.contact__copy.is-copied .contact__copy-text {
+  position: relative;
+  color: transparent; /* keeps its size while showing the feedback */
+}
+
+.contact__copy.is-copied .contact__copy-text::after {
+  content: "Copied";
+  position: absolute;
+  inset: 0;
+  color: var(--coral);
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.contact__socials .shadow-hard {
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact__note {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-light);
+}
+
+/* ---------- form fields ---------- */
+
+/* honeypot: reachable from JS, invisible to humans + AT */
+.contact-form__hp-wrap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-form__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 1.25);
+}
+
+/* focus outline sits on the WRAPPER so the shell's clip-path
+   cannot cut it off */
+.contact-field:focus-within {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.contact-field__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.contact-field__required {
+  margin-left: calc(var(--px) * 0.5);
+  color: var(--coral);
+}
+
+/* notched shell: the element's background IS the ring layer
+   (navy-at-25%-into-cream); the opaque face (slightly lighter
+   cream mix) is inset on top of it */
+.contact-field__shell {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  clip-path: var(--clip-notch);
+  background-color: color-mix(in srgb, var(--navy) 25%, var(--cream));
+  transition: background-color 0.15s ease;
+}
+
+.contact-field__shell::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--px) * 0.5);
+  z-index: 0;
+  clip-path: var(--clip-notch);
+  background-color: color-mix(in srgb, var(--navy) 6%, var(--cream));
+}
+
+.contact-field:focus-within .contact-field__shell,
+.contact-field.has-error .contact-field__shell {
+  background-color: var(--coral);
+}
+
+.contact-field input,
+.contact-field textarea {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-base); /* >= 1rem on mobile: no iOS zoom */
+  color: var(--ink);
+  background-color: transparent; /* the opaque face shows through */
+  border: 0;
+}
+
+.contact-field ::placeholder {
+  font-family: var(--font-mono);
+  color: color-mix(in srgb, var(--ink) 45%, var(--cream));
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: calc(var(--space-1) * 5 + var(--space-3) * 2);
+}
+
+.contact-field__error {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--coral);
+}
+
+.contact-field__error:empty {
+  display: none;
+}
+
+/* ---------- submit + states ---------- */
+
+.contact-form__actions {
+  margin-top: var(--space-2);
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.contact-form__loader {
+  display: none;
+  align-items: center;
+  gap: calc(var(--px) * 0.75);
+}
+
+.contact-form__submit.is-sending .contact-form__loader {
+  display: flex;
+}
+
+.contact-form__loader span {
+  width: var(--px);
+  height: var(--px);
+  background-color: var(--ink);
+}
+
+/* ---------- success / error panels (navy faces on cream) ---------- */
+
+.contact-successbox,
+.contact-errorbox {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--navy);
+  color: var(--cream);
+  --ring-color: var(--coral);
+}
+
+.contact__formcol [data-success-panel]:not([hidden]),
+.contact__formcol [data-error-panel]:not([hidden]) {
+  display: flex;
+}
+
+.contact-successbox:focus-visible,
+.contact-errorbox:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.contact-successbox__text,
+.contact-errorbox__text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.contact-errorbox__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.contact-errorbox__mail {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--coral);
+  transition: color 0.15s ease;
+}
+
+.contact-errorbox__mail:hover {
+  color: var(--cream);
+}
+
+/* ---------- hidden animation states (GSAP targets) ---------- */
+
+.js-anim [data-contact-fade] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+.js-anim [data-contact-panel] {
+  opacity: 0;
+  transform: translateY(var(--space-7));
+}
+
+.js-anim [data-contact-item] {
+  opacity: 0;
+  transform: translateY(var(--space-3));
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 899px) {
+  .contact__panel {
+    grid-template-columns: 1fr;
+    padding: var(--space-6);
+  }
+
+  .contact__details {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+    padding-bottom: var(--space-5);
+    border-bottom: calc(var(--px) * 0.75) dashed
+      color-mix(in srgb, var(--navy) 25%, var(--cream));
+  }
+}
+
+@media (min-width: 720px) {
+  /* name and email sit side by side on desktop */
+  .contact-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-5);
+  }
+}
+
+@media (max-width: 479px) {
+  .contact__panel {
+    padding: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes contact-dot {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0.25;
+    }
+  }
+
+  .contact-form__loader span {
+    animation: contact-dot 0.9s steps(1) infinite;
+  }
+
+  .contact-form__loader span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .contact-form__loader span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}

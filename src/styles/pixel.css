@@ -1,0 +1,365 @@
+/* ============================================================
+   pixel.css — pixel-art primitives (tokens only, no hex values)
+
+   .notch / .notch-lg
+     Notched corners via clip-path. Apply directly to cards,
+     buttons, panels. No border-radius anywhere on the site.
+
+   .edge-top / .edge-bottom
+     Stepped section edges (where navy meets cream). Add to a
+     <section> whose background differs from the neighbor above /
+     below; the cut staircase corners reveal the neighboring
+     navy background behind. Example:
+       <section class="on-light edge-top" id="about">…
+     (3 steps of --px each at both corners, flat in the middle.)
+
+   .shadow-hard
+     clip-path clips box-shadows on the SAME element, so the hard
+     offset shadow must live on a PARENT of the clipped element:
+       <span class="shadow-hard">
+         <button class="btn btn--primary">…</button>
+       </span>
+     .shadow-hard--dark swaps the shadow color to --navy-2 for
+     use on cream sections.
+   ============================================================ */
+
+:root {
+  --clip-notch: polygon(
+    var(--px) 0,
+    calc(100% - var(--px)) 0,
+    100% var(--px),
+    100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%,
+    var(--px) 100%,
+    0 calc(100% - var(--px)),
+    0 var(--px)
+  );
+
+  --clip-notch-lg: polygon(
+    calc(var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 2),
+    100% calc(var(--px) * 2),
+    100% calc(100% - var(--px) * 2),
+    calc(100% - var(--px)) calc(100% - var(--px) * 2),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - var(--px) * 2) calc(100% - var(--px)),
+    calc(100% - var(--px) * 2) 100%,
+    calc(var(--px) * 2) 100%,
+    calc(var(--px) * 2) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px) * 2),
+    0 calc(100% - var(--px) * 2),
+    0 calc(var(--px) * 2),
+    var(--px) calc(var(--px) * 2),
+    var(--px) var(--px),
+    calc(var(--px) * 2) var(--px)
+  );
+
+  --clip-edge-top: polygon(
+    calc(var(--px) * 3) 0,
+    calc(100% - var(--px) * 3) 0,
+    calc(100% - var(--px) * 3) var(--px),
+    calc(100% - var(--px) * 2) var(--px),
+    calc(100% - var(--px) * 2) calc(var(--px) * 2),
+    calc(100% - var(--px)) calc(var(--px) * 2),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% 100%,
+    0 100%,
+    0 calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 2),
+    calc(var(--px) * 2) calc(var(--px) * 2),
+    calc(var(--px) * 2) var(--px),
+    calc(var(--px) * 3) var(--px)
+  );
+
+  --clip-edge-bottom: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--px) * 3),
+    calc(100% - var(--px)) calc(100% - var(--px) * 3),
+    calc(100% - var(--px)) calc(100% - var(--px) * 2),
+    calc(100% - var(--px) * 2) calc(100% - var(--px) * 2),
+    calc(100% - var(--px) * 2) calc(100% - var(--px)),
+    calc(100% - var(--px) * 3) calc(100% - var(--px)),
+    calc(100% - var(--px) * 3) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    calc(var(--px) * 2) calc(100% - var(--px)),
+    calc(var(--px) * 2) calc(100% - var(--px) * 2),
+    var(--px) calc(100% - var(--px) * 2),
+    var(--px) calc(100% - var(--px) * 3),
+    0 calc(100% - var(--px) * 3)
+  );
+}
+
+/* ---------- notched corners ---------- */
+
+.notch {
+  clip-path: var(--clip-notch);
+}
+
+.notch-lg {
+  clip-path: var(--clip-notch-lg);
+}
+
+/* ---------- stepped section edges ---------- */
+
+.edge-top {
+  clip-path: var(--clip-edge-top);
+}
+
+.edge-bottom {
+  clip-path: var(--clip-edge-bottom);
+}
+
+/* Combined stepped top + bottom edges for a section that has a
+   different-coloured neighbour above AND below (e.g. a cream
+   strip between two navy sections). Both staircase cuts reveal
+   the neighbouring navy behind. Use instead of .edge-top +
+   .edge-bottom — an element can only hold ONE clip-path. */
+.edge-both {
+  clip-path: polygon(
+    calc(var(--px) * 3) 0,
+    calc(100% - var(--px) * 3) 0,
+    calc(100% - var(--px) * 3) var(--px),
+    calc(100% - var(--px) * 2) var(--px),
+    calc(100% - var(--px) * 2) calc(var(--px) * 2),
+    calc(100% - var(--px)) calc(var(--px) * 2),
+    calc(100% - var(--px)) calc(var(--px) * 3),
+    100% calc(var(--px) * 3),
+    100% calc(100% - var(--px) * 3),
+    calc(100% - var(--px)) calc(100% - var(--px) * 3),
+    calc(100% - var(--px)) calc(100% - var(--px) * 2),
+    calc(100% - var(--px) * 2) calc(100% - var(--px) * 2),
+    calc(100% - var(--px) * 2) calc(100% - var(--px)),
+    calc(100% - var(--px) * 3) calc(100% - var(--px)),
+    calc(100% - var(--px) * 3) 100%,
+    calc(var(--px) * 3) 100%,
+    calc(var(--px) * 3) calc(100% - var(--px)),
+    calc(var(--px) * 2) calc(100% - var(--px)),
+    calc(var(--px) * 2) calc(100% - var(--px) * 2),
+    var(--px) calc(100% - var(--px) * 2),
+    var(--px) calc(100% - var(--px) * 3),
+    0 calc(100% - var(--px) * 3),
+    0 calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 3),
+    var(--px) calc(var(--px) * 2),
+    calc(var(--px) * 2) calc(var(--px) * 2),
+    calc(var(--px) * 2) var(--px),
+    calc(var(--px) * 3) var(--px)
+  );
+}
+
+/* ---------- hard offset shadow (wrapper pattern) ---------- */
+
+.shadow-hard {
+  display: inline-block;
+  filter: drop-shadow(var(--px) var(--px) 0 var(--coral));
+  transition: filter 0.15s ease;
+}
+
+.shadow-hard--dark {
+  filter: drop-shadow(var(--px) var(--px) 0 var(--navy-2));
+}
+
+.shadow-hard:hover {
+  filter: drop-shadow(calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--coral));
+}
+
+.shadow-hard:active {
+  filter: drop-shadow(0 0 0 var(--coral));
+}
+
+.shadow-hard--dark:hover {
+  filter: drop-shadow(calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--navy-2));
+}
+
+.shadow-hard--dark:active {
+  filter: drop-shadow(0 0 0 var(--navy-2));
+}
+
+/* keyboard focus ring lives on the wrapper so the clip-path
+   on the inner element cannot cut it off */
+.shadow-hard:focus-within {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+/* ---------- notched ring (matches .notch-lg cards) ----------
+   Hollow ring layer for cards: evenodd polygon = the 2-step
+   outer notch + the inner notch cutout. Add .ring-lg next to
+   .notch-lg; tiles paint the ring above the card background
+   but below its content. */
+.ring-lg {
+  position: relative;
+  isolation: isolate;
+}
+
+.ring-lg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* ring colour is parameterised via --ring-color so cards on
+     other section colours can override it (see experience.css);
+     defaults to cream at 15% over the section navy — always an
+     OPAQUE mix: semi-transparent layers inside .shadow-hard
+     wrappers duplicate text in the drop-shadow */
+  background-color: var(--ring-color, color-mix(in srgb, var(--cream) 15%, var(--navy)));
+  clip-path: polygon(
+    evenodd,
+    calc(var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) 0,
+    calc(100% - var(--px) * 2) var(--px),
+    calc(100% - var(--px)) var(--px),
+    calc(100% - var(--px)) calc(var(--px) * 2),
+    100% calc(var(--px) * 2),
+    100% calc(100% - var(--px) * 2),
+    calc(100% - var(--px)) calc(100% - var(--px) * 2),
+    calc(100% - var(--px)) calc(100% - var(--px)),
+    calc(100% - var(--px) * 2) calc(100% - var(--px)),
+    calc(100% - var(--px) * 2) 100%,
+    calc(var(--px) * 2) 100%,
+    calc(var(--px) * 2) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px)),
+    var(--px) calc(100% - var(--px) * 2),
+    0 calc(100% - var(--px) * 2),
+    0 calc(var(--px) * 2),
+    var(--px) calc(var(--px) * 2),
+    var(--px) var(--px),
+    calc(var(--px) * 2) var(--px),
+    calc(var(--px) * 2.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 2.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 2.5) calc(var(--px) * 1.5),
+    calc(100% - var(--px) * 1.5) calc(var(--px) * 1.5),
+    calc(100% - var(--px) * 1.5) calc(var(--px) * 2.5),
+    calc(100% - var(--px) * 0.5) calc(var(--px) * 2.5),
+    calc(100% - var(--px) * 0.5) calc(100% - var(--px) * 2.5),
+    calc(100% - var(--px) * 1.5) calc(100% - var(--px) * 2.5),
+    calc(100% - var(--px) * 1.5) calc(100% - var(--px) * 1.5),
+    calc(100% - var(--px) * 2.5) calc(100% - var(--px) * 1.5),
+    calc(100% - var(--px) * 2.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 2.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 2.5) calc(100% - var(--px) * 1.5),
+    calc(var(--px) * 1.5) calc(100% - var(--px) * 1.5),
+    calc(var(--px) * 1.5) calc(100% - var(--px) * 2.5),
+    calc(var(--px) * 0.5) calc(100% - var(--px) * 2.5),
+    calc(var(--px) * 0.5) calc(var(--px) * 2.5),
+    calc(var(--px) * 1.5) calc(var(--px) * 2.5),
+    calc(var(--px) * 1.5) calc(var(--px) * 1.5),
+    calc(var(--px) * 2.5) calc(var(--px) * 1.5)
+  );
+}
+
+/* ---------- pixel corner clusters (decorative) ---------- */
+
+.pixel-cluster {
+  position: absolute;
+  width: calc(var(--px) * 10);
+  height: calc(var(--px) * 10);
+  pointer-events: none;
+}
+
+.pixel-cluster::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--px) * 2);
+  height: calc(var(--px) * 2);
+  background-color: var(--coral);
+  box-shadow:
+    calc(var(--px) * 4) 0 0 color-mix(in srgb, var(--coral) 60%, transparent),
+    calc(var(--px) * 8) 0 0 color-mix(in srgb, var(--coral) 30%, transparent),
+    0 calc(var(--px) * 4) 0 color-mix(in srgb, var(--coral) 45%, transparent),
+    calc(var(--px) * 4) calc(var(--px) * 4) 0 color-mix(in srgb, var(--coral) 75%, transparent),
+    calc(var(--px) * 8) calc(var(--px) * 4) 0 color-mix(in srgb, var(--coral) 35%, transparent),
+    0 calc(var(--px) * 8) 0 color-mix(in srgb, var(--coral) 25%, transparent),
+    calc(var(--px) * 4) calc(var(--px) * 8) 0 color-mix(in srgb, var(--coral) 50%, transparent),
+    calc(var(--px) * 8) calc(var(--px) * 8) 0 color-mix(in srgb, var(--coral) 15%, transparent);
+}
+
+.pixel-cluster--tl {
+  top: calc(var(--px) * 2);
+  left: calc(var(--px) * 2);
+}
+
+.pixel-cluster--tr {
+  top: calc(var(--px) * 2);
+  right: calc(var(--px) * 2);
+}
+
+.pixel-cluster--bl {
+  bottom: calc(var(--px) * 2);
+  left: calc(var(--px) * 2);
+}
+
+.pixel-cluster--br {
+  bottom: calc(var(--px) * 2);
+  right: calc(var(--px) * 2);
+}
+
+/* ---------- typography helpers ---------- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted-dark);
+}
+
+.section-heading {
+  font-family: var(--font-pixel);
+  font-size: var(--text-4xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.section-heading::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.12em;
+  margin-left: 0.15em;
+  background-color: var(--coral);
+  vertical-align: baseline;
+}
+
+/* on-dark: section context for navy backgrounds */
+.on-dark {
+  color: var(--cream);
+}
+
+.on-dark .label {
+  color: var(--muted-dark);
+}
+
+/* on-light: section context for cream backgrounds */
+.on-light {
+  color: var(--ink);
+}
+
+.on-light .label {
+  color: var(--muted-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes blink-step {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .section-heading::after {
+    animation: blink-step 1s steps(1) infinite;
+  }
+}

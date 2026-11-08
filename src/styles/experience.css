@@ -1,0 +1,393 @@
+/* ============================================================
+   experience.css — section#experience (cream, stepped both edges)
+   Cards inside .shadow-hard--dark wrappers: every background is
+   an OPAQUE mix — nothing transparent (no ghosted text).
+   NOTE: .on-light only sets text colours; cream sections must
+   declare an explicit opaque background --cream here.
+   ============================================================ */
+
+.experience {
+  background-color: var(--cream);
+  padding-block: var(--space-10);
+}
+
+.experience__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ---------- left intro (sticky on desktop) ---------- */
+
+.experience__intro {
+  position: sticky;
+  top: calc(var(--space-10) - var(--space-2)); /* ~120px, clears the fixed nav */
+}
+
+.experience__label-mark {
+  color: var(--coral);
+}
+
+.experience .section-heading {
+  text-transform: uppercase;
+}
+
+.experience__lede {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  color: var(--muted-light);
+}
+
+/* ---------- left panels (roles index + stack) ---------- */
+
+.experience__panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: calc(var(--px) * 0.75) dashed
+    color-mix(in srgb, var(--navy) 25%, var(--cream));
+}
+
+.experience__panel-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-light);
+}
+
+/* coral blink, matching .section-heading */
+.experience__panel-title::after {
+  content: "_";
+  color: var(--coral);
+  animation: blink-step 1s steps(2, start) infinite;
+}
+
+.experience__index {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.experience__index-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  transform-origin: left center;
+}
+
+.experience__index-row:hover {
+  transform: translateX(calc(var(--px) * 1));
+  /* opaque hover face (never transparent: inside shadow rules) */
+  background-color: color-mix(in srgb, var(--navy) 8%, var(--cream));
+  clip-path: var(--clip-notch);
+}
+
+.experience__index-marker {
+  flex: none;
+  width: calc(var(--px) * 5);
+  height: calc(var(--px) * 5);
+  background-color: var(--cream);
+  clip-path: var(--clip-notch);
+  isolation: isolate;
+  position: relative;
+}
+
+/* coral ring outline (same trick as .experience__node) */
+.experience__index-marker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+/* filled coral square = active tracking */
+.experience__index-row.is-active .experience__index-marker {
+  background-color: var(--coral);
+}
+
+.experience__index-row.is-active .experience__index-marker::before {
+  clip-path: var(--clip-notch);
+}
+
+.experience__index-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.experience__index-company {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.experience__index-dates {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-light);
+}
+
+.experience__stack {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- timeline ---------- */
+
+.experience__timeline {
+  position: relative;
+}
+
+/* vertical dashed coral line; drawn with scaleY (transform only) */
+.experience__line {
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-6);
+  left: calc(var(--px) * 2.5);
+  width: calc(var(--px) * 0.75);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--coral) 0,
+    var(--coral) calc(var(--px) * 2),
+    transparent calc(var(--px) * 2),
+    transparent calc(var(--px) * 4)
+  );
+  transform-origin: top center;
+}
+
+.experience__entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.experience__entry {
+  position: relative;
+  padding-left: var(--space-7);
+}
+
+/* square node on the line: coral outline, cream fill (opaque);
+   the first entry's node is filled coral */
+.experience__node {
+  position: absolute;
+  left: 0;
+  top: var(--space-2);
+  width: calc(var(--px) * 5);
+  height: calc(var(--px) * 5);
+  background-color: var(--cream);
+  clip-path: var(--clip-notch);
+  isolation: isolate;
+}
+
+.experience__node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+.experience__node--first {
+  background-color: var(--coral);
+}
+
+.experience__node--first::before {
+  clip-path: var(--clip-notch);
+}
+
+/* ---------- entry card ---------- */
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6);
+  /* scroll offset for index-row smooth scrolling, clears the fixed nav */
+  scroll-margin-top: calc(var(--space-9) + var(--space-6));
+  /* opaque face (mixed against the section cream) */
+  background-color: color-mix(in srgb, var(--navy) 4%, var(--cream));
+  /* navy ring at 20%, pre-mixed opaque (ring-lg supports this) */
+  --ring-color: color-mix(in srgb, var(--navy) 20%, var(--cream));
+  transition: transform 0.15s ease;
+}
+
+.experience-card:hover {
+  transform: translate(calc(var(--px) * -0.5), calc(var(--px) * -0.5));
+}
+
+.experience-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.experience-card__role {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.experience-card__chips,
+.experience-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.experience-card__company {
+  font-size: var(--text-base);
+}
+
+.experience-card__company-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.experience-card__company-sep {
+  color: var(--coral);
+}
+
+.experience-card__product {
+  color: var(--muted-light);
+}
+
+.experience-card__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-light);
+}
+
+.experience-card__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.experience-card__points li {
+  position: relative;
+  padding-left: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  /* opaque navy tone */
+  color: color-mix(in srgb, var(--navy) 88%, var(--cream));
+}
+
+.experience-card__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: calc(var(--px) * 1.5);
+  height: calc(var(--px) * 1.5);
+  background-color: var(--coral);
+}
+
+.experience-card__points strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- chips (notched, opaque) ---------- */
+
+.experience-chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--px) calc(var(--px) * 2.5);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink);
+  clip-path: var(--clip-notch);
+  background-color: color-mix(in srgb, var(--navy) 4%, var(--cream));
+}
+
+.experience-chip--type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+.experience-chip--current {
+  background-color: var(--coral);
+}
+
+.experience-chip--tag {
+  background-color: color-mix(in srgb, var(--navy) 12%, var(--cream));
+}
+
+/* ---------- intro hidden states ---------- */
+
+.js-anim [data-xp-fade] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+.js-anim .experience__line {
+  transform: scaleY(0);
+}
+
+.js-anim [data-xp-card] {
+  opacity: 0;
+  transform: translateX(var(--space-6));
+}
+
+.js-anim [data-xp-node] {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .experience__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience__intro {
+    position: static;
+  }
+
+  /* stack panel is a desktop nicety only */
+  .experience__panel--stack {
+    display: none;
+  }
+
+  /* roles index becomes a horizontal wrap strip */
+  .experience__index {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .experience__index-row {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-height: 760px) {
+  .experience__panel--stack {
+    display: none;
+  }
+}

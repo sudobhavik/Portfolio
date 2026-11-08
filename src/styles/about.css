@@ -1,0 +1,262 @@
+/* ============================================================
+   about.css — section#about (navy)
+   ============================================================ */
+
+.about {
+  position: relative;
+  padding-block: var(--space-10);
+}
+
+.about .pixel-cluster--tr {
+  top: var(--space-6);
+  right: var(--space-6);
+}
+
+.about .pixel-cluster--bl {
+  bottom: var(--space-6);
+  left: var(--space-6);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+
+/* ---------- left intro ---------- */
+
+.about__label-mark {
+  color: var(--coral);
+}
+
+.about .section-heading {
+  text-transform: uppercase;
+}
+
+.about__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+}
+
+.about__para {
+  max-width: 56ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--cream) 85%, transparent);
+}
+
+.about__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.about__talk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cream);
+  transition: color 0.15s ease;
+}
+
+.about__talk:hover {
+  color: var(--coral);
+}
+
+/* ---------- terminal card ---------- */
+
+.about-terminal {
+  background-color: var(--navy-2);
+}
+
+.about-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  /* opaque mixes only inside shadow-hard wrappers (no ghosts) */
+  background-color: color-mix(in srgb, var(--navy) 60%, var(--navy-2));
+  border-bottom: calc(var(--px) * 0.5) solid color-mix(in srgb, var(--cream) 10%, var(--navy-2));
+}
+
+.about-terminal__dot {
+  width: calc(var(--px) * 2);
+  height: calc(var(--px) * 2);
+}
+
+.about-terminal__dot--1 {
+  background-color: var(--coral);
+}
+
+.about-terminal__dot--2 {
+  background-color: color-mix(in srgb, var(--cream) 40%, var(--navy));
+}
+
+.about-terminal__dot--3 {
+  background-color: color-mix(in srgb, var(--cream) 20%, var(--navy));
+}
+
+.about-terminal__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-dark);
+}
+
+.about-terminal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.about-terminal__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.about-terminal__key {
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+.about-terminal__value {
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+
+.about-terminal__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  background-color: var(--cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-terminal__cursor {
+    animation: blink-step 1s steps(1) infinite; /* keyframes live in pixel.css */
+  }
+}
+
+/* ---------- focus cards ---------- */
+
+.about__focus {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  /* opaque (mixed against the section navy, not transparent) —
+     drop-shadow wrappers would ghost semi-transparent pixels */
+  background-color: color-mix(in srgb, var(--cream) 6%, var(--navy));
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.focus-card:hover {
+  transform: translate(calc(var(--px) * -0.5), calc(var(--px) * -0.5));
+  background-color: color-mix(in srgb, var(--cream) 10%, var(--navy));
+}
+
+.focus-card__icon {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--px) * 9);
+  height: calc(var(--px) * 9);
+  color: var(--coral);
+  transition: color 0.15s ease;
+}
+
+/* coral outline square -> filled coral square on card hover
+   (same evenodd ring technique: switch from ring to plain fill) */
+.focus-card__icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--coral);
+  clip-path: var(--clip-ring);
+}
+
+.focus-card__icon svg {
+  position: relative;
+  z-index: 1;
+}
+
+.focus-card:hover .focus-card__icon::before {
+  clip-path: var(--clip-notch);
+}
+
+.focus-card:hover .focus-card__icon {
+  color: var(--ink);
+}
+
+.focus-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.focus-card__text {
+  font-size: var(--text-sm);
+  color: var(--muted-dark);
+}
+
+/* ---------- intro hidden states ---------- */
+
+.js-anim [data-about-fade],
+.js-anim [data-about-para] {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+.js-anim .about-terminal {
+  opacity: 0;
+  transform: translateX(var(--space-6));
+}
+
+.js-anim [data-terminal-line] {
+  opacity: 0;
+}
+
+.js-anim .about__focus li {
+  opacity: 0;
+  transform: translateY(var(--space-4));
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__focus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .about__focus {
+    grid-template-columns: 1fr;
+  }
+}

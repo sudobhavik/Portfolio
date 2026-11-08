@@ -1,0 +1,73 @@
+/* ============================================================
+   impact.css — cream highlights strip (after the navy hero)
+   ============================================================ */
+
+/* .on-light only sets text colours; the strip needs an explicit
+   opaque cream background (same root cause as section#experience) */
+.impact {
+  position: relative;
+  background-color: var(--cream);
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.impact__inner {
+  position: relative;
+}
+
+.impact .pixel-cluster--tr {
+  top: var(--space-5);
+  right: var(--space-5);
+}
+
+.impact__label {
+  display: block;
+  margin-bottom: var(--space-6);
+}
+
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+/* cream card on cream strip: the hard coral offset shadow gives
+   it the pixel-sticker look without any border */
+.impact-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background-color: var(--cream);
+  padding: var(--space-6);
+}
+
+.impact-card__number {
+  font-family: var(--font-pixel);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.impact-card__label {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.impact-card__note {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-light);
+}
+
+@media (max-width: 900px) {
+  .impact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .impact__grid {
+    grid-template-columns: 1fr;
+  }
+}

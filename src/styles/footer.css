@@ -1,0 +1,118 @@
+/* ============================================================
+   footer.css — site footer
+   ============================================================ */
+
+.site-footer {
+  position: relative; /* anchors the corner pixel cluster */
+  background-color: var(--navy);
+  color: var(--cream);
+  /* thin top divider; the padding keeps clear of the Contact
+     panel's shadow above */
+  border-top: calc(var(--px) * 0.5) solid var(--navy-2);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.site-footer .pixel-cluster--tr {
+  top: var(--space-5);
+  right: var(--space-5);
+}
+
+.site-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.site-footer__logo {
+  font-family: var(--font-pixel);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--coral);
+}
+
+.site-footer__who {
+  font-size: var(--text-sm);
+}
+
+.site-footer__social {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.site-footer__tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted-dark);
+}
+
+/* compact nav-link row between the top and bottom rows */
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.site-footer__link {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--cream);
+  transition: color 0.15s ease;
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--coral);
+}
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: calc(var(--px) * 0.5) solid var(--navy-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-dark);
+}
+
+.site-footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--muted-dark);
+  transition: color 0.15s ease;
+}
+
+.site-footer__top-link:hover {
+  color: var(--coral);
+}
+
+@media (max-width: 768px) {
+  .site-footer__top,
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer__brand {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__social {
+    order: -1;
+  }
+}

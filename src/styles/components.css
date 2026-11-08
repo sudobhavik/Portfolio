@@ -1,0 +1,195 @@
+/* ============================================================
+   components.css — buttons & small shared components
+   Markup follows the wrapper pattern from pixel.css:
+     <span class="shadow-hard [shadow-hard--dark]">
+       <a class="btn btn--primary|btn--outline|btn--outline-dark">…</a>
+     </span>
+   Use src/ui.js button() to generate it. The wrapper carries the
+   hard shadow, the hover growth, the press collapse, and the
+   keyboard focus ring (:focus-within) — clip-path on the button
+   would clip all of those.
+   ============================================================ */
+
+:root {
+  /* inner notch shape (outer notch inset by 2px) and the hollow
+     ring built from outer + inner shapes via polygon(evenodd) */
+  --clip-inner: polygon(
+    calc(var(--px) * 1.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 1.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 0.5) calc(var(--px) * 1.5),
+    calc(100% - var(--px) * 0.5) calc(100% - var(--px) * 1.5),
+    calc(100% - var(--px) * 1.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 1.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 0.5) calc(100% - var(--px) * 1.5),
+    calc(var(--px) * 0.5) calc(var(--px) * 1.5)
+  );
+
+  --clip-ring: polygon(
+    evenodd,
+    var(--px) 0,
+    calc(100% - var(--px)) 0,
+    100% var(--px),
+    100% calc(100% - var(--px)),
+    calc(100% - var(--px)) 100%,
+    var(--px) 100%,
+    0 calc(100% - var(--px)),
+    0 var(--px),
+    calc(var(--px) * 1.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 1.5) calc(var(--px) * 0.5),
+    calc(100% - var(--px) * 0.5) calc(var(--px) * 1.5),
+    calc(100% - var(--px) * 0.5) calc(100% - var(--px) * 1.5),
+    calc(100% - var(--px) * 1.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 1.5) calc(100% - var(--px) * 0.5),
+    calc(var(--px) * 0.5) calc(100% - var(--px) * 1.5),
+    calc(var(--px) * 0.5) calc(var(--px) * 1.5)
+  );
+}
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: calc(var(--px) * 3) calc(var(--px) * 6);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  clip-path: var(--clip-notch);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(calc(var(--px) * -0.5), calc(var(--px) * -0.5));
+}
+
+.btn:active {
+  transform: translate(calc(var(--px) * 0.5), calc(var(--px) * 0.5));
+}
+
+.btn:focus {
+  outline: none;
+}
+
+/* compact variant (About section small buttons) */
+.btn--sm {
+  padding: calc(var(--px) * 2) calc(var(--px) * 4);
+  font-size: var(--text-xs);
+}
+
+/* the button's direct content sits above the outline ring and
+   hover fill layers */
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn--primary {
+  background-color: var(--coral);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background-color: color-mix(in srgb, var(--coral) 88%, var(--cream));
+}
+
+/* ---------- outline buttons ----------
+   Real borders are cut by clip-path, so the "border" is a hollow
+   ::before ring (border-color fill + polygon(evenodd) with the
+   outer notch and the inner notch cutout). The ::after layer is
+   the soft hover fill (opaque border-color 12% mix), clipped to
+   the inner shape. Button content (label + icon) sits above both.
+   IMPORTANT: elements inside .shadow-hard wrappers MUST have an
+   opaque background — drop-shadow duplicates semi-transparent
+   pixels. The button face therefore mixes the section colour in
+   (navy for outline, cream for outline-dark) instead of using
+   transparency. */
+.btn--outline {
+  --btn-border: var(--cream);
+  --btn-face: var(--navy);
+  color: var(--cream);
+}
+
+.btn--outline-dark {
+  --btn-border: var(--ink);
+  --btn-face: var(--cream);
+  color: var(--ink);
+}
+
+.btn--outline,
+.btn--outline-dark {
+  background-color: var(--btn-face);
+}
+
+.btn--outline::before,
+.btn--outline-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--btn-border);
+  clip-path: var(--clip-ring);
+}
+
+.btn--outline::after,
+.btn--outline-dark::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--px) * 0.5);
+  background-color: color-mix(in srgb, var(--btn-border) 12%, var(--btn-face));
+  clip-path: var(--clip-inner);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.btn--outline:hover::after,
+.btn--outline:focus-visible::after,
+.btn--outline-dark:hover::after,
+.btn--outline-dark:focus-visible::after {
+  opacity: 1;
+}
+
+/* ---------- social icon squares (shared: footer + hero rail) ---------- */
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--px) * 11);
+  height: calc(var(--px) * 11);
+  color: var(--cream);
+  background-color: var(--navy-2);
+  clip-path: var(--clip-notch);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.social-link:hover {
+  background-color: var(--coral);
+  color: var(--ink);
+  transform: translate(calc(var(--px) * -0.5), calc(var(--px) * -0.5));
+}
+
+.social-link:active {
+  transform: translate(calc(var(--px) * 0.5), calc(var(--px) * 0.5));
+}
+
+/* 2px cream-at-40% ring variant (hero social rail) — same
+   evenodd ring technique as the outline buttons */
+.social-link--ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.social-link--ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* pre-mixed against the link's navy-2 face so the layer stays
+     opaque (drop-shadow-safe if ever wrapped in .shadow-hard) */
+  background-color: color-mix(in srgb, var(--cream) 40%, var(--navy-2));
+  clip-path: var(--clip-ring);
+}

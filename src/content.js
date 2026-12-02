@@ -6,7 +6,7 @@ export const profile = {
   location: "Indore, Madhya Pradesh, India",
   email: "jbhavik015@gmail.com",
   resumeUrl:
-    "https://drive.google.com/uc?export=download&id=1Uypyh9SFnkbVY9w5vgqpO9hGsT1YWXBZ",
+    "https://drive.google.com/file/d/1YpFB6zTKWyYBWZrZwiAGOUuoRe__uS0F/view?usp=sharing",
   resumeViewUrl:
     "https://drive.google.com/file/d/1Uypyh9SFnkbVY9w5vgqpO9hGsT1YWXBZ/view",
   photo: "/profile.png"

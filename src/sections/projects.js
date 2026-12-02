@@ -109,6 +109,7 @@ function card(p, displayIndex) {
     metaRow +
     '<h3 class="project-card__title">' + escapeHtml(p.title) + '</h3>' +
     (p.subtitle && p.subtitle !== "TODO" ? '<p class="project-card__subtitle">' + escapeHtml(p.subtitle) + '</p>' : "") +
+    (p.tagline && p.tagline !== "TODO" ? '<p class="project-card__tagline">' + escapeHtml(p.tagline) + '</p>' : "") +
     (p.description && p.description !== "TODO" ? '<p class="project-card__description">' + escapeHtml(p.description) + '</p>' : "") +
     (points ? '<ul class="project-card__points">' + points + '</ul>' : "") +
     (chips ? '<ul class="project-card__stack">' + chips + '</ul>' : "") +

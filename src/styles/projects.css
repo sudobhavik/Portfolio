@@ -211,6 +211,14 @@
   margin-top: calc(var(--space-2) * -1);
 }
 
+.project-card__tagline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--coral) 80%, var(--cream));
+  margin-top: calc(var(--space-2) * -1);
+}
+
 .project-card__description {
   font-size: var(--text-sm);
   line-height: 1.65;

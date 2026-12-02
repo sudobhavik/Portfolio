@@ -1,7 +1,8 @@
 import gsap from "gsap";
+import { initSwarm } from "./swarm.js";
 
 /* ============================================================
-   hero.js — intro timeline + portrait dissolve + parallax
+   hero.js — intro timeline + portrait reveal + parallax
    All of this is skipped under prefers-reduced-motion; main.js
    then never adds the .js-anim class, so the plain CSS state
    (everything visible) is the final state.
@@ -10,26 +11,26 @@ import gsap from "gsap";
 /* soft dissolve on the real <img>: opacity 0 -> 1, scale
    1.04 -> 1, blur(14px) -> 0. The blur is the single allowed
    exception to the transform/opacity rule and is removed with
-   clearProps as soon as it finishes. */
-function startDissolve(hero) {
-  const img = hero.querySelector(".hero__photo");
-  if (img) {
-    gsap.fromTo(
-      img,
-      { opacity: 0, scale: 1.04, filter: "blur(14px)" },
-      {
-        opacity: 1,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1.4,
-        ease: "power2.out",
-        clearProps: "filter"
-      }
-    );
-  }
+   clearProps as soon as it finishes. Used as the fallback when
+   the swarm cannot run. */
+function dissolvePortrait(img) {
+  gsap.fromTo(
+    img,
+    { opacity: 0, scale: 1.04, filter: "blur(14px)" },
+    {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      duration: 1.4,
+      ease: "power2.out",
+      clearProps: "filter"
+    }
+  );
+}
 
-  /* orbit ring and "+" marks: opacity only, beginning ~0.3s after
-     the dissolve starts, staggered by 0.1s */
+/* orbit ring and "+" marks: opacity only, beginning ~0.3s after
+   the portrait reveal starts, staggered by 0.1s */
+function fadeDecor(hero) {
   const decor = [
     ...hero.querySelectorAll(".hero__orbit"),
     ...hero.querySelectorAll(".hero__plus")
@@ -90,7 +91,17 @@ export function initHeroAnimations() {
     );
   });
   if (underscore) tl.to(underscore, { opacity: 1, duration: 0.1 }, ">");
-  tl.add(() => startDissolve(hero), 0.35);
+  tl.add(() => {
+    fadeDecor(hero);
+
+    /* portrait reveal: the particle swarm if it can run (it owns
+       the <img> reveal via its settle crossfade), otherwise the
+       plain dissolve */
+    const wrap = hero.querySelector(".hero__photo-wrap");
+    const img = hero.querySelector(".hero__photo");
+    const swarm = initSwarm(wrap, img, () => dissolvePortrait(img));
+    if (!swarm && img) dissolvePortrait(img);
+  }, 0.35);
 
   /* 3. role, tagline, pitch, buttons, rail, scroll hint */
   tl.to(fades, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, "<0.1");

@@ -141,6 +141,26 @@ export const experience = [
 */
 export const projects = [
   {
+    title: "GUPTCHARA",
+    subtitle: "Privacy-first local multimodal AI companion",
+    tagline: "Observe Locally → Protect Locally → Reason Intelligently → Execute Safely",
+    period: "TODO",
+    featured: true,
+    badge: "",
+    icon: "terminal",
+    description:
+      "A privacy-first local multimodal AI assistant by Team Dark Matrix (Malaysia), running entirely on-device for visual understanding, voice, and task execution.",
+    points: [
+      "Combines lightweight vision-language and speech-to-text models to perceive surroundings and understand spoken input on-device.",
+      "Builds local perception, risk assessment, local reasoning, and action execution into a single ecosystem.",
+      "Runs fully offline and local-first, keeping users' visual and audio data on their own device."
+    ],
+    stack: ["Python", "Flask", "PyTorch", "OpenCV", "Whisper", "Firebase", "ONNX"],
+    github: "TODO",
+    live: "https://guptchara-demo.malaysiawest.cloudapp.azure.com/",
+    image: "TODO"
+  },
+  {
     title: "TechSarthi",
     icon: "users",
     subtitle: "Assistive system for deaf-blind navigation",

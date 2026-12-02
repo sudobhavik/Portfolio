@@ -165,6 +165,28 @@ function init() {
   const section = document.querySelector("#contact");
   if (!section) return;
 
+  /* ---------- land the #contact jump inside the form ---------- */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest ? event.target.closest('a[href="#contact"]') : null;
+    if (!link) return;
+    const nameField = section.querySelector("#contact-name");
+    if (!nameField) return;
+    const focusName = () => nameField.focus({ preventScroll: true });
+    if ("onscrollend" in window) {
+      const timer = window.setTimeout(focusName, 900);
+      window.addEventListener(
+        "scrollend",
+        () => {
+          window.clearTimeout(timer);
+          focusName();
+        },
+        { once: true }
+      );
+    } else {
+      window.setTimeout(focusName, 700);
+    }
+  });
+
   /* ---------- copy email (Clipboard API, text-select
      fallback) ---------- */
   const copyBtn = section.querySelector("[data-copy-email]");

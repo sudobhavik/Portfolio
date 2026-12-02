@@ -363,6 +363,7 @@
 @media (max-width: 900px) {
   .experience__grid {
     grid-template-columns: 1fr;
+    gap: var(--space-7);
   }
 
   .experience__intro {
@@ -374,20 +375,88 @@
     display: none;
   }
 
-  /* roles index becomes a horizontal wrap strip */
+  /* roles index: content-sized pills that wrap naturally
+     (no flex-grow stretching) */
   .experience__index {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--space-1);
+    gap: var(--space-2);
   }
 
   .experience__index-row {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  /* tighter timeline rail on narrow screens */
+  .experience__entry {
+    padding-left: calc(var(--px) * 7);
+  }
+
+  /* cards breathe less */
+  .experience-card {
+    padding: var(--space-5);
   }
 }
 
 @media (max-height: 760px) {
   .experience__panel--stack {
     display: none;
+  }
+}
+
+/* ---------- small phones ---------- */
+
+@media (max-width: 560px) {
+  .experience {
+    padding-block: var(--space-9);
+  }
+
+  .experience__grid {
+    gap: var(--space-6);
+  }
+
+  .experience__panels {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+  }
+
+  /* index rows become full-width: marker + name on one line,
+     dates below (the pills' natural wrap already does this) */
+  .experience__index {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+  }
+
+  .experience__index-row {
+    padding: var(--space-2) var(--space-2);
+  }
+
+  .experience__index-marker {
+    width: calc(var(--px) * 4);
+    height: calc(var(--px) * 4);
+  }
+
+  .experience__node {
+    width: calc(var(--px) * 4);
+    height: calc(var(--px) * 4);
+  }
+
+  /* rail right at the small node: line into the node center */
+  .experience__line {
+    left: calc(var(--px) * 2);
+  }
+
+  .experience__entry {
+    padding-left: var(--space-6);
+  }
+
+  .experience-card {
+    padding: var(--space-4);
+  }
+
+  .experience-card__points li {
+    font-size: var(--text-sm);
   }
 }

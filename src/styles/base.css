@@ -106,5 +106,5 @@ ol {
 
 /* fixed nav offset for in-page anchor jumps */
 [id] {
-  scroll-margin-top: var(--space-9);
+  scroll-margin-top: calc(var(--px) * 18);
 }

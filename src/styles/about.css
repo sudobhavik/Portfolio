@@ -152,8 +152,20 @@
 .about__focus {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: var(--space-5);
   margin-top: var(--space-8);
+}
+
+.about__focus > li {
+  display: block;
+  height: 100%;
+}
+
+.about__focus .shadow-hard {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .focus-card {
